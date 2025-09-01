@@ -1,0 +1,27 @@
+graph TD
+    subgraph Users
+        Landman[Landman]
+        AP_Clerk[AP Clerk]
+        Legal[Legal Team]
+        Auditor[Auditor]
+    end
+
+    subgraph Systems
+        ODL[On Demand Land]
+        ONB[OnBase]
+        SAP[SAP ERP]
+    end
+
+    Landman -- New Lease Request --> ODL
+    ODL -- Lease Metadata (API) --> ONB
+    ONB -- Automated Workflow (Review & Approval) --> Legal
+    Legal -- Approval --> ONB
+    ONB -- Executed Contract (Link) --> ODL
+    ODL -- Financial Terms (API) --> SAP
+    ONB -- Executed Contract (ArchiveLink) --> SAP
+    AP_Clerk -- View Payment Obligation --> SAP
+    SAP -- Request Document Link --> ONB
+    ONB -- Display Contract --> AP_Clerk
+    Auditor -- Audit Transaction --> SAP
+    SAP -- Request All Documents --> ONB
+    ONB -- Display Audit Trail --> Auditor
